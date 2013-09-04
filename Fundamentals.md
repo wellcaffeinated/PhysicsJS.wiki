@@ -123,7 +123,7 @@ $('button').on('click', function(){
     world.subscribe('step', function( data ){
         myWheel.spin( 0.3 );
         // only execute callback once
-        world.unsubscribe( 'step, data.handler );
+        world.unsubscribe( 'step', data.handler );
     });
 });
 ```
