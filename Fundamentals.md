@@ -1,3 +1,12 @@
+# Coordinates and Directionality
+
+Positive direction of:
+
+* x: right
+* y: down
+* angle: clockwise
+
+
 # The Factory Pattern
 
 Many objects in PhysicsJS (such as bodies, behaviors, ...) follow the factory pattern in terms of creation. This involves calling an appropriate factory function with a configuration object that specifies settings for that object. The general pattern looks like this:
