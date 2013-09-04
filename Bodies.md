@@ -112,7 +112,7 @@ The vertices parameter is passed straight to the polygon geometry factory. It sh
 Here is an example of the declaration of a square:
 
 ```javascript
-Physics.body('convex-polygon', {
+var square = Physics.body('convex-polygon', {
     // place the center of the square at (0, 0)
     x: 0,
     y: 0,
