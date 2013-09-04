@@ -1,14 +1,20 @@
 **Bodies follow the [Factory Pattern](Fundamentals#the-factory-pattern).** Please read about the factory pattern to learn about **creation**, **declaration**, and **extending** bodies.
 
-The body subtypes included with the PhysicsJS library are: `point`, `circle`, and `convex-polygon`.
+Bodies are the "what" of a physics simulation. They represent physical objects that can be rendered as DOM Elements, or drawn on canvas, or however you’d like to display them. They are not by default tied to any particular "view" or visual representation.
 
-# Points
+Bodies, like `point`, `circle`, or `convex-polygon`, are available as extensions.
 
-Points are the base type, and all other bodies naturally extend from them. Other bodies will include the same configuration options and methods unless otherwise specified.
+Creating a body is done using the `Physics.body()` [factory function](Fundamentals#the-factory-pattern).
 
-## Configuration options
+# Geometry
 
-Point configuration options and their defaults are:
+Bodies themselves don't oversee calculations about the shape. Instead all bodies have a `geometry` that represents a shape in local coordinates. This way, different body types may easily share geometries. The geometry for a body can be accessed via the `.geometry` variable.
+
+**Geometries also follow the [Factory Pattern](Fundamentals#the-factory-pattern)**.
+
+# Configuration options
+
+Configuration options and their defaults for all bodies are:
 
 ```
 // the x-coordinate
@@ -35,9 +41,57 @@ cof: 0.8,
 view: null
 ```
 
+# Properties
+
+Bodies have several properties that govern their behavior and interactions. These can be set via the configuration options upon calling the factory function, or they can be set on the body instance itself.
+
+The information regarding **position**, **velocity**, and **acceleration** (linear and angular) are stored in a `.state` property. The `.state` variables of a body can be modified directly.
+
+The following is an excerpt from the [body source code](https://github.com/wellcaffeinated/PhysicsJS/blob/master/src/core/body.js). It reveals the state properties available.
+
+```javascript
+this.state = {
+    pos: vector( options.x, options.y ),
+    vel: vector( options.vx, options.vy ),
+    acc: vector(),
+    angular: {
+        pos: options.angle || 0.0,
+        vel: options.angularVelocity || 0.0,
+        acc: 0.0
+    },
+    old: {
+        pos: vector(),
+        vel: vector(),
+        acc: vector(),
+        angular: {
+            pos: 0.0,
+            vel: 0.0,
+            acc: 0.0
+        }
+    }
+};
+```
+
+The `.state.old` object holds the state variables from the previous integration step.
+
+# Recalculating
+
+Modification of some body properties might cause a need for the body to recalculate its data. This will depend on the body. Generally this is necessary for any modifications to the **geometry or mass** after creation.
+
+Example:
+
+```javascript
+ball.mass = 2; // changed mass...
+ball.recalc();
+```
+
+# Points
+
+Points are equivalent to the base type, and all other bodies naturally extend from them. Other bodies will include the same configuration options and methods unless otherwise specified.
+
 # Circles
 
-In addition to the options included with the point type, circles also have a "radius" property.
+In addition to the options included with the base type, circles also have a "radius" property.
 
 ```
 // radius of the circle
@@ -46,7 +100,7 @@ radius: 1.0
 
 # Convex Polygons
 
-In addition to the options included with the point type, circles also have a "vertices" property.
+In addition to the options included with the base type, circles also have a "vertices" property.
 
 ```
 // array of points describing the hull. Clockwise or Counterclockwise
