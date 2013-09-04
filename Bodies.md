@@ -106,3 +106,21 @@ In addition to the options included with the base type, circles also have a "ver
 // array of points describing the hull. Clockwise or Counterclockwise
 vertices: null
 ```
+
+The vertices parameter is passed straight to the polygon geometry factory. It should be an array of vector-like values that represent the vertices of the polygon. The vertices can be defined with respect to whatever origin you like, because once they are passed they are converted to the center-of-mass frame (IE: all vertices will be automatically defined with respect to the center of mass).
+
+Here is an example of the declaration of a square:
+
+```javascript
+Physics.body('convex-polygon', {
+    // place the center of the square at (0, 0)
+    x: 0,
+    y: 0,
+    vertices: [
+        { x: 0, y: 0 },
+        { x: 0, y: 20 },
+        { x: 20, y: 20 },
+        { x: 20, y: 0 }
+    ]
+});
+```
