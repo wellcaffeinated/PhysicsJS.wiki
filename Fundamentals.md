@@ -17,6 +17,8 @@ var ball = Physics.body('circle', {
 });
 ```
 
+## Creating new subtypes
+
 Factory functions can also be used to create new subtypes, and extend subtypes. To create a new subtype, a function is passed (in place of the configuration) which should return an object to mix into the base. The function will be called immediately, and passed the parent object (like "super").
 
 To handle initialization, the mixins may include an `.init()` method that will be called when the new subtype is created, and passed the configuration options for the new instance.
@@ -66,6 +68,43 @@ Physics.body('circle', function( parent ){
             parent.recalc.call(this);
             // moment of inertia
             this.moi = this.mass * this.geometry.radius * this.geometry.radius / 2;
+        }
+    };
+});
+```
+
+## Extending subtypes
+
+Factory functions can be used to extend other subtypes also. This is done similarly to declaring new types, but the second argument specifies the name of the existing subtype:
+
+```javascript
+Physics.FACTORY('NEW_NAME', 'PARENT_NAME', function( parent ){
+    // parent is of type 'PARENT_NAME'
+
+    return {
+         // optional initialization
+         init: function( options ){
+             // call parent init method
+             parent.init.call(this, options);
+             // ...
+         },
+         // mixin methods...
+    };
+});
+```
+
+For example, suppose we want to extend the "circle" type into a "wheel" type that has a method called `.spin()` that will give the object a quick spin in the clockwise direction. We could do that like this:
+
+```javascript
+Physics.body('wheel', 'circle', function( parent ){
+
+    return {
+        // no need for an init
+        
+        // spin the wheel at desired speed
+        spin: function( speed ){
+            // the wheels are spinning...
+            this.state.angular.vel = speed;
         }
     };
 });
