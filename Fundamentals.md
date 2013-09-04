@@ -69,3 +69,4 @@ Physics.body('circle', function( parent ){
         }
     };
 });
+```
