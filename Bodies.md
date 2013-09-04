@@ -2,11 +2,11 @@
 
 The body subtypes included with the PhysicsJS library are: `point`, `circle`, and `convex-polygon`.
 
-## Points
+# Points
 
 Points are the base type, and all other bodies naturally extend from them. Other bodies will include the same configuration options and methods unless otherwise specified.
 
-### Configuration options
+## Configuration options
 
 Point configuration options and their defaults are:
 
@@ -35,7 +35,7 @@ cof: 0.8,
 view: null
 ```
 
-## Circles
+# Circles
 
 In addition to the options included with the point type, circles also have a "radius" property.
 
@@ -44,7 +44,7 @@ In addition to the options included with the point type, circles also have a "ra
 radius: 1.0
 ```
 
-## Convex Polygons
+# Convex Polygons
 
 In addition to the options included with the point type, circles also have a "vertices" property.
 
