@@ -1,4 +1,4 @@
-**Bodies follow the [Factory Pattern][factory_pattern].** Please read about the factory pattern to learn about **creation**, **declaration**, and **extending** bodies.
+**Bodies follow the [Factory Pattern](Fundamentals#the-factory-pattern).** Please read about the factory pattern to learn about **creation**, **declaration**, and **extending** bodies.
 
 The body subtypes included with the PhysicsJS library are: `point`, `circle`, and `convex-polygon`.
 
@@ -52,4 +52,3 @@ In addition to the options included with the point type, circles also have a "ve
 // array of points describing the hull. Clockwise or Counterclockwise
 vertices: null
 ```
-
