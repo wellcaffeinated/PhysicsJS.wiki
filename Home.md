@@ -3,6 +3,7 @@ Introductory documentation can be found on the [PhysicsJS website](http://wellca
 ## Topics
 
 * [Fundamentals](wiki/Fundamentals)
+* [Scratchpads](wiki/Scratchpads) - they speed up computations
 * [Bodies](wiki/Bodies)
 * [PubSub](wiki/PubSub)
 * [Behaviors](wiki/Behaviors)
