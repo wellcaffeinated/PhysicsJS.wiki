@@ -6,6 +6,31 @@ Positive direction of:
 * y: down
 * angle: clockwise
 
+# Vectors
+
+Like most physics engines, PhysicsJS comes baked with its own vector class. Vectors can be created by simply calling `Physics.vector( values );`
+
+Vectors can be created from number arguments, literal objects, or other vectors.
+
+```javascript
+var v = Physics.vector( 2, 3 );
+// same as...
+var v = Physics.vector({ x: 2, y: 3 });
+// same as...
+var other = Physics.vector( 2, 3 );
+var v = Physics.vector( other );
+```
+
+Values can be read and modified by using the `.get()` and `.set()` methods respectively.
+
+```javascript
+v.set( 2, 0 );
+var x = v.get(0); // x coord
+// x === 2
+```
+
+Please see the [source code for vector API documentation](https://github.com/wellcaffeinated/PhysicsJS/blob/master/src/math/vector.js).
+
 
 # The Factory Pattern
 
