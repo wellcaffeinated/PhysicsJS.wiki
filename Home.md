@@ -2,10 +2,10 @@ Introductory documentation can be found on the [PhysicsJS website](http://wellca
 
 ## Topics
 
-* [Fundamentals](./Fundamentals)
-* [Bodies](./Bodies)
-* [PubSub](./PubSub)
-* [Behaviors](./Behaviors)
-* [Collisions](./Collisions)
-* [Integrators](./Integrators)
-* [Renderers](./Renderers)
+* [Fundamentals](wiki/Fundamentals)
+* [Bodies](wiki/Bodies)
+* [PubSub](wiki/PubSub)
+* [Behaviors](wiki/Behaviors)
+* [Collisions](wiki/Collisions)
+* [Integrators](wiki/Integrators)
+* [Renderers](wiki/Renderers)
