@@ -108,4 +108,22 @@ Physics.body('wheel', 'circle', function( parent ){
         }
     };
 });
+
+var myWheel = Physics.body('wheel', {
+    x: 40,
+    y: 340,
+    radius: 60
+});
+
+world.add( myWheel );
+
+// for example, use jquery to listen for a button click, and spin the wheel on the next step
+$('button').on('click', function(){
+    // wait for the next step before spinning the wheel
+    world.subscribe('step', function( data ){
+        myWheel.spin( 0.3 );
+        // only execute callback once
+        world.unsubscribe( 'step, data.handler );
+    });
+});
 ```
