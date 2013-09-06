@@ -35,9 +35,14 @@ optimization algorithms.
 
 # Creating a custom Behavior
 
-The most basic form of a behavior simply involves creating a `.behave()` method. If a behavior includes a `.behave()` method, it will automatically get subscribed to the world's `integrate:positions` event. The `integrate:positions` event is the last stage of integration, and a good time to apply accelerations to bodies. The `.behave()` method will be passed an event object which includes: `.bodies` array containing the world's bodies, and `.dt` a number representing the timestep size. The `constant-acceleration` behavior is a good example of this basic implementation:
+The most basic form of a behavior simply involves creating a `.behave()` method. If a behavior includes a `.behave()` method, it will automatically get subscribed to the world's `integrate:positions` event. The `integrate:positions` event is the last stage of integration, and a good time to apply accelerations to bodies. 
+
+> The `.behave()` method is speed-critical, and therefore, usage of [Scratchpads](./Scratchpads) is strongly recommended if creating temporary objects.
+
+The `.behave()` method will be passed an event object which includes: `.bodies` array containing the world's bodies, and `.dt` a number representing the timestep size. The `constant-acceleration` behavior is a good example of this basic implementation:
 
 ([full source](https://github.com/wellcaffeinated/PhysicsJS/blob/master/src/behaviors/constant-acceleration.js))
+
 ```javascript
 // ...
 // Apply an acceleration to each body in the world
@@ -53,5 +58,36 @@ behave: function( data ){
 // ...
 ```
 
-> The `.behave()` method is speed-critical, and therefore, usage of [Scratchpads](./Scratchpads) is strongly recommended if creating temporary objects.
+In more complex situations, it may be necessary to subscribe to a different part of the integration phase, or subscribe multiple callbacks. To do this, it is necessary to override the methods `.connect()` and `.disconnect()` where subscribing/unsubscribing can be completely controlled.
 
+The `body-collision-detection` behavior is a good example of this. The subscription depends on configuration options:
+
+([full source](https://github.com/wellcaffeinated/PhysicsJS/blob/master/src/behaviors/body-collision-detection.js))
+
+```javascript
+//...
+// connect to a world
+connect: function( world ){
+
+    if ( this.options.checkAll ){
+
+        world.subscribe( 'integrate:velocities', this.checkAll, this );
+
+    } else {
+
+        world.subscribe( PUBSUB_CANDIDATES, this.check, this );
+    }
+},
+// disconnect from a world (cleanup)
+disconnect: function( world ){
+
+    if ( this.options.checkAll ){
+
+        world.unsubscribe( 'integrate:velocities', this.checkAll );
+
+    } else {
+
+        world.unsubscribe( PUBSUB_CANDIDATES, this.check );
+    }
+},
+//...
