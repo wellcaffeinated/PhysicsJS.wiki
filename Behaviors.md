@@ -92,3 +92,114 @@ disconnect: function( world ){
 }
 // ...
 ```
+
+# Constant Acceleration
+
+Use the `constant-acceleration` behavior to add a constant acceleration to all bodies in the world. Accepts the following configuration parameters (and defaults):
+
+```
+// the acceleration vector
+acc: { x : 0, y: 0.0004 }
+```
+
+# Newtonian acceleration
+
+Use the `newtonian` behavior to create an inverse square attraction between all bodies in the world. Accepts the following configuration parameters (and defaults):
+
+```
+// the strength of the attraction (negative for repulsion)
+strength: 1
+```
+
+# Rigid constraints
+
+Use the `rigid-constraint-manager` behavior to manage verlet distance constraints between bodies in the world.
+
+> **NB:** requires a verlet compatible integrator to be used by the world.
+
+Accepts the following configuration parameters (and defaults):
+
+```
+// set a default target length
+targetLength: 20
+```
+
+Initialize:
+
+```javascript
+var rcm = Physics.behavior('rigid-constraint-manager');
+world.add( rcm );
+```
+
+To add a constraint between two bodies:
+
+```javascript
+var targetLength = 20;
+// store the constraint data for later
+var constraint = rcm.constrain( bodyA, bodyB, targetLength );
+```
+
+To remove a constraint:
+
+```javascript
+rcm.remove( constraint );
+
+// or to remove all constraints...
+rcm.drop();
+```
+
+# Edge collision detection
+
+Use the `edge-collision-detection` to detect collisions of bodies with the edges of a bounding box (AABB). 
+
+> **NB:** this is only the *detection* of collisions with edges. To have a collision response, use it with the `body-collision-response` behavior.
+
+> For more about collisions, see the [Collision documentation](./Collisions).
+
+Accepts the following configuration parameters (and defaults):
+
+```
+// the AABB for the edges
+aabb: null,
+// the restitution of the edges (bounciness)
+restitution: 0.99,
+// the coefficient of friction of the edges
+cof: 1.0
+```
+
+# Body Collision Detection
+
+Use the `body-collision-detection` behavior to detect collision between bodies.
+
+> **NB:** this is only the *detection* of collisions between bodies. To have a collision response, use it with the `body-collision-response` behavior.
+
+> For more about collisions, see the [Collision documentation](./Collisions).
+
+Accepts the following configuration parameters (and defaults):
+
+```
+// force check every pair of bodies in the world
+checkAll: false
+```
+
+Collision detection is computationally expensive, this behavior is best used as a "narrow phase" collision detection, and paired with the `sweep-prune` behavior for a "broad phase" collision detection.
+
+# Sweep and Prune Broad Phase Collision Detection
+
+Use the `sweep-prune` behavior for an optimized broad phase collision detection between bodies.
+
+> **NB:** this is meant to be used in tandem with `body-collision-detection`, and `body-impulse-response` (if collision response is desired).
+
+> For more about collisions, see the [Collision documentation](./Collisions).
+
+No configuration.
+
+# Body Impulse Response
+
+Use the `body-impulse-response` for an impulse response between detected colliding bodies.
+
+> **NB:** this is meant to be used in tandem with `body-collision-detection`, and optionally `sweep-prune`.
+
+> For more about collisions, see the [Collision documentation](./Collisions).
+
+No configuration.
