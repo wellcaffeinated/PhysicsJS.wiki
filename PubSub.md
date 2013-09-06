@@ -24,6 +24,7 @@ To subscribe to an event:
 
 ```javascript
 world.subscribe(EVENT_NAME, function( data ){
+    // ...
 }, thisRef, PRIORITY);
 ```
 
@@ -31,7 +32,7 @@ The EVENT_NAME is a string. `thisRef` is an optional scope to bind the callback 
 
 To unsubscribe:
 
-```javsascript
+```javascript
 world.unsubscribe( EVENT_NAME, callbackFn );
 ```
 
