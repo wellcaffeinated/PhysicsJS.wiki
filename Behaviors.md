@@ -9,7 +9,7 @@ to the world that act on bodies during every timestep to simulate specific physi
 A world without any behaviors will act as an infinite, frictionless vacuum.
 (No behaviors are included in the core library, they are available as extensions)
 
-The most familiar example of a behavior is adding "**gravity**" to a simulation. What is most often
+The most familiar example of a behavior is adding **"gravity"** to a simulation. What is most often
 meant by "gravity" is a constant acceleration in the downward (positive "y") direction.
 Because of the frequent need for this, a "constant-acceleration" behavior is available
 as an extension.
