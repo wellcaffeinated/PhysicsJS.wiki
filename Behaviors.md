@@ -65,7 +65,7 @@ The `body-collision-detection` behavior is a good example of this. The subscript
 ([full source](https://github.com/wellcaffeinated/PhysicsJS/blob/master/src/behaviors/body-collision-detection.js))
 
 ```javascript
-//...
+// ...
 // connect to a world
 connect: function( world ){
 
@@ -75,7 +75,7 @@ connect: function( world ){
 
     } else {
 
-        world.subscribe( PUBSUB_CANDIDATES, this.check, this );
+        world.subscribe( 'collisions:candidates', this.check, this );
     }
 },
 // disconnect from a world (cleanup)
@@ -87,7 +87,8 @@ disconnect: function( world ){
 
     } else {
 
-        world.unsubscribe( PUBSUB_CANDIDATES, this.check );
+        world.unsubscribe( 'collisions:candidates', this.check );
     }
-},
-//...
+}
+// ...
+```
