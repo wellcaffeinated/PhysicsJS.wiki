@@ -33,3 +33,25 @@ system so other behaviors can take appropriate actions. One example of this is
 for collision detection, collision response, and even so-called "sweep and prune"
 optimization algorithms.
 
+# Creating a custom Behavior
+
+The most basic form of a behavior simply involves creating a `.behave()` method. If a behavior includes a `.behave()` method, it will automatically get subscribed to the world's `integrate:positions` event. The `integrate:positions` event is the last stage of integration, and a good time to apply accelerations to bodies. The `.behave()` method will be passed an event object which includes: `.bodies` array containing the world's bodies, and `.dt` a number representing the timestep size. The `constant-acceleration` behavior is a good example of this basic implementation:
+
+([full source](https://github.com/wellcaffeinated/PhysicsJS/blob/master/src/behaviors/constant-acceleration.js))
+```javascript
+// ...
+// Apply an acceleration to each body in the world
+behave: function( data ){
+
+    var bodies = data.bodies;
+
+    for ( var i = 0, l = bodies.length; i < l; ++i ){
+        
+        bodies[ i ].accelerate( this._acc );
+    }
+}
+// ...
+```
+
+> The `.behave()` method is speed-critical, and therefore, usage of [Scratchpads](./Scratchpads) is strongly recommended if creating temporary objects.
+
