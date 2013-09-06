@@ -2,7 +2,7 @@
 
 **Note**: Because some english speaking countries (like Canada and the Great Britain)
 spell the word with a "u" (behaviour), an alias has been created so that
-**`.behavior()`** and **`.behaviour()`** are both valid.
+`.behavior()` and `.behaviour()` are both valid.
 
 Behaviors (or Behaviours) are the "how" of a physics simulation. They are rules applied
 to the world that act on bodies during every timestep to simulate specific physical laws.
