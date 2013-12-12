@@ -76,7 +76,7 @@ These events are generally mediated through the world object. The world itself e
 To subscribe to an event:
 
 ```javascript
-world.on( EVENT_NAME, function( data ){
+world.on( EVENT_NAME, function( data, e ){
     // ...
 }, thisRef, PRIORITY);
 ```
@@ -99,7 +99,7 @@ More ...
 
 ```javascript
 // event data having the "handler" and "type" reference so that one can do things like this:
-ps.on( 'type', function( e ){
+ps.on( 'type', function( data, e ){
     if ( something ) {
         ps.off( e.type, e.handler );
     }
@@ -107,17 +107,17 @@ ps.on( 'type', function( e ){
 
 // multiple events in one shot (works with .off() too)
 ps.on({
-    'type1': function( e ) {
+    'type1': function( data, e ) {
         // handle
     },
-    'type2': function( e ) {
+    'type2': function( data, e ) {
         // ...
     }
     // ...
 });
 
 // bind to different "this"
-ps.on( 'type', function( e ){
+ps.on( 'type', function( data, e ){
     this === scope; // true
 }, scope);
 
@@ -129,10 +129,10 @@ ps.off( true );
 
 
 // priority management
-ps.on( 'type', function( e ){
+ps.on( 'type', function( data, e ){
     // runs last
 }, 1 );
-ps.on( 'type', function( e ){
+ps.on( 'type', function( data, e ){
    // runs first, no matter where/when this .on() is called
 }, 100);
 ```
