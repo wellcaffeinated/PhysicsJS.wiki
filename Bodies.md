@@ -100,7 +100,7 @@ radius: 1.0
 
 # Convex Polygons
 
-In addition to the options included with the base type, circles also have a "vertices" property.
+In addition to the options included with the base type, convex polygons also have a "vertices" property.
 
 ```
 // array of points describing the hull. Clockwise or Counterclockwise
