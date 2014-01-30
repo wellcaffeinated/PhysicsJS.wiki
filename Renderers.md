@@ -2,9 +2,9 @@
 
 # Official Renderers
 
-* [DOM Renderer][DOM-Renderer]
-* [Canvas Renderer][Canvas-Renderer]
-* [Pixi.js Renderer][PIXI-Renderer]
+* [DOM Renderer](DOM-Renderer)
+* [Canvas Renderer](Canvas-Renderer)
+* [Pixi.js Renderer](PIXI-Renderer)
 
 # Creating a Custom Renderer
 
