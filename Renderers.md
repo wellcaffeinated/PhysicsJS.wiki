@@ -1,12 +1,10 @@
 **Renderers follow the [Factory Pattern](Fundamentals#the-factory-pattern).** Please read about the factory pattern to learn about **creation**, **declaration**, and **extending** renderers.
 
-# DOM Renderer
+# Official Renderers
 
-todo
-
-# Canvas Renderer
-
-todo
+* [DOM Renderer][DOM-Renderer]
+* [Canvas Renderer][Canvas-Renderer]
+* [Pixi.js Renderer][PIXI-Renderer]
 
 # Creating a Custom Renderer
 
