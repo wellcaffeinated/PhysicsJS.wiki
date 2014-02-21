@@ -1,5 +1,7 @@
 # Pixi.JS custom renderer
 
+> __NOTE:__ Currently the PIXI renderer is found only in the [1.0.0-rc1 branch](https://github.com/wellcaffeinated/PhysicsJS/tree/1.0.0-rc1/src/renderers).
+
 The PIXI.js custom renderer allows you to use Physics.JS and PIXI.js together. PIXI.js is a powerful rendering framework that has some great features.
 
 ## Required
