@@ -109,7 +109,7 @@ To load assets (for use in movieclips, for example) you can use the renderers he
 ```javascript
 // Load our spritesheet assets
 // Call loadActors() defined below when assets are loaded
-renderer.loadSpritesheets(['img/frog.json'], loadActors);
+renderer.loadSpriteSheets(['img/frog.json'], loadActors);
 
 function loadActors() {
     
