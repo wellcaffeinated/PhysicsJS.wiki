@@ -2,9 +2,9 @@
 
 # Official Renderers
 
-* [DOM Renderer](DOM-Renderer)
-* [Canvas Renderer](Canvas-Renderer)
-* [Pixi.js Renderer](PIXI-Renderer)
+* [DOM Renderer](http://wellcaffeinated.net/PhysicsJS/docs/#DomRenderer)
+* [Canvas Renderer](http://wellcaffeinated.net/PhysicsJS/docs/#CanvasRenderer)
+* [Pixi.js Renderer](http://wellcaffeinated.net/PhysicsJS/docs/#PixiRenderer)
 
 # Creating a Custom Renderer
 
@@ -14,14 +14,14 @@ Creating a renderer is fairly easy since it follows the [Factory Pattern](Fundam
 2. Store information in the `.view` property of each body if it helps optimise the rendering process
 3. loop over the bodies in the world and draw a representation at the correct coordinates
 
-There is a suggested pattern for creating the renderer which involves overriding the following methods of the base renderer: `.init( options )`, `.createView( geometry )`, `.drawMeta( meta )`, `.drawBody( body )`.
+There is a suggested pattern for creating the renderer which involves overriding the following methods of the base renderer: `.init( options )`, `.createView( geometry, styles )`, `.drawMeta( meta )`, `.drawBody( body )`.
 
 ### `.init( options )`
 
 Should call the parent init method: `parent.init.call(this, options);` so that options are properly set, and the rendering dom element is set as `this.el`. Further initialization can be done.
 
 
-### `.createView( geometry )`
+### `.createView( geometry, styles )`
 
 Should return a truthy value (likely an object) that can be referenced from `body.view` to facilitate rendering in some way. For example: The canvas renderer returns an image object that is effectively a sprite of the body, because drawing an image to canvas is faster than calling canvas drawing methods on every render.
 
@@ -43,10 +43,12 @@ Should render the body in some way. This will involve reading the body position 
 
 ```javascript
 drawBody: function( body ){
+     // "t" is the "leftover" time between timesteps. You can either ignore it, or use it to interpolate the position by multiplying it by the velocity and adding it to the position
+    var t = this._interpolateTime;
     var view = body.view;
-    var x = body.state.pos.get(0);
-    var y = body.state.pos.get(1);
-    var angle = body.state.angular.pos;
+    var x = body.state.pos.get(0) + t * body.state.vel.get(0);
+    var y = body.state.pos.get(1) + t * body.state.vel.get(1);
+    var angle = body.state.angular.pos + t * body.state.angular.vel;
 
     // render "view" at (x, y) with a rotation of "angle"...
 },
@@ -64,8 +66,7 @@ Ideally even if the `.render` method gets overridden, the following should still
 
 ```javascript
 // inside .render()
-this._world.publish({
-    topic: 'beforeRender',
+this._world.emit('beforeRender', {
     renderer: this,
     bodies: bodies,
     meta: meta
