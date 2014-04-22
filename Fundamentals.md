@@ -1,3 +1,40 @@
+In a general sense, PhysicsJS isn't very complicated. This is by design. PhysicsJS is meant to be modular, and easy to use and hence, understand. There is complicated math going on at a deeper level, but on a surface level, you should be able to understand mostly what PhysicsJS is all about by reading this page.
+
+The physics simulation is a glorified animation loop. We attach our simulation to something like requestAnimationFrame, and whenever we need to draw a new frame we call the step method of the simulation to calculate the new positions of our physical objects, and use these new positions to update the screen. In PhysicsJS this corresponds to calling the `world.step(time)` method, and the `world.render()` which will tell your renderer to update the screen.
+
+Stepping is broken up into smaller *iterations* to keep the numbers more accurate. Within every `world.step` there will usually be a few iterations of the physics simulation before rendering is done. This depends on the size of the `timestep` which is the time between iterations. However, don't worry, `world.step` can be called at arbitrary times so you don't need to worry about calling step at multiples of `timestep` or anything like that.
+
+Let's go a bit deeper.
+
+The `world` in PhysicsJS is created by calling `Physics()` as a function, (as you have read in the [Getting Started](http://wellcaffeinated.net/PhysicsJS/installation) docs). The `world` is what controls the flow of the simulation, and keeps track of all the parts of the simulation.
+
+Physical objects are represented by [PhysicsJS **Bodies**](Bodies). (We call them Bodies to avoid confusion with javascript "objects"). The world will use an [**Integrator**](Integrators) to update the positions and velocities of its bodies on every iteration. So far, this will result in the physics of non-interacting objects in empty space. Pretty boring. Things get more interesting because of [**Behaviors**](Behaviors). Behaviors will subscribe to integration events and modify bodies' accelerations, and sometimes velocities, and positions according to rules that will result in interesting behavior like collisions, gravity, constraints, etc.
+
+Let's recap. So far the flow of a PhysicsJS simulation goes something like this:
+```
+while( animating )
+    time = the current time
+    call world.step( time )
+
+world.step( time ):
+    while( currentTime < time )
+        currentTime += timestep
+        Integrator.integrate( bodies in the world )
+    emitEvent( 'step' )
+
+Integrator.integrate( bodies )
+    integrateVelocities( bodies )
+    // some behaviors listen for this event and update body properties accordingly
+    emitEvent( 'integrate:velocities' ) 
+    integratePositions( bodies )
+    // MOST behaviors listen for this event and update body properties accordingly
+    emitEvent( 'integrate:positions' )
+
+// optionally (but usually) we can listen for the "step" event and call world.render()
+on event 'step' do
+    world.render()
+```
+
 # Coordinates and Directionality
 
 Positive direction of:
@@ -26,10 +63,11 @@ Values can be read and modified by using the `.get()` and `.set()` methods respe
 ```javascript
 v.set( 2, 0 );
 var x = v.get(0); // x coord
+x = v.x; // same thing but slightly slower
 // x === 2
 ```
 
-Please see the [source code for vector API documentation](https://github.com/wellcaffeinated/PhysicsJS/blob/master/src/math/vector.js).
+Please see the [vector API documentation](http://wellcaffeinated.net/PhysicsJS/docs/#Physics-vector) for a complete list of methods.
 
 
 # The Factory Pattern
