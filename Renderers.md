@@ -1,5 +1,7 @@
 **Renderers follow the [Factory Pattern](Fundamentals#the-factory-pattern).** Please read about the factory pattern to learn about **creation**, **declaration**, and **extending** renderers.
 
+See also: [API Reference on renderers](http://wellcaffeinated.net/PhysicsJS/docs/#Physics-renderer)
+
 # Official Renderers
 
 * [DOM Renderer](http://wellcaffeinated.net/PhysicsJS/docs/#DomRenderer)
