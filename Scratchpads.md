@@ -1,4 +1,4 @@
-[Scratchpad API reference](http://wellcaffeinated.net/PhysicsJS/docs/#Physics-scratchpad)
+See also: [Scratchpad API reference](http://wellcaffeinated.net/PhysicsJS/docs/#Physics-scratchpad)
 
 Any object creation inside a world's "step" phase is costly -- especially if it's inside additional loops. Vectors, especially, are most likely to end up in critical calculations but creating temporary vectors every iteration causes significant slow-downs for the engine. To solve this, when temporary `vector`s, or `transforms` are needed, they can be requested from the `scratchpad` service and then released to be recycled in later calculations.
 
