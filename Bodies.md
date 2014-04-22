@@ -14,32 +14,7 @@ Bodies themselves don't oversee calculations about the shape. Instead all bodies
 
 # Configuration options
 
-Configuration options and their defaults for all bodies are:
-
-```
-// the x-coordinate
-x: 0,
-// the y-coordinate
-y: 0,
-// the x velocity
-vx: 0,
-// the y velocity
-vy: 0,
-// the initial rotation
-angle: 0,
-// the initial angular velocity
-angularVelocity: 0,
-// is the body fixed and imovable?
-fixed: false,
-// body mass
-mass: 1.0,
-// body restitution. How "bouncy" is it?
-restitution: 1.0,
-// what is its coefficient of friction with another surface with COF = 1?
-cof: 0.8,
-// what is the view object (mixed) that should be used when rendering? (see Renderers)
-view: null
-```
+Configuration options can be reviewed in the [API Documentation for Bodies](http://wellcaffeinated.net/PhysicsJS/docs/#Physics-body).
 
 # Properties
 
@@ -96,6 +71,17 @@ In addition to the options included with the base type, circles also have a "rad
 ```
 // radius of the circle
 radius: 1.0
+```
+
+# Rectangles
+
+In addition to the options included with the base type, rectangles also have a "width" and "height" property.
+
+```
+// width of the rectangle
+width: 1.0
+// height of the rectangle
+height: 1.0
 ```
 
 # Convex Polygons
