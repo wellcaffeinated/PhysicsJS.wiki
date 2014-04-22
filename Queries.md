@@ -27,3 +27,7 @@ queryFn( obj ); // -> true
 wheelsArray.push( obj );
 queryFn( obj ); // -> false
 ```
+
+Queries can be used in conjunction with [Physics.util.find](http://wellcaffeinated.net/PhysicsJS/docs/#Physics-util-find) and [Physics.util.filter](http://wellcaffeinated.net/PhysicsJS/docs/#Physics-util-filter) to test arrays.
+
+You can also use the [world.find](http://wellcaffeinated.net/PhysicsJS/docs/#Physics-world-prototype-find) and [world.findOne](http://wellcaffeinated.net/PhysicsJS/docs/#Physics-world-prototype-findOne) methods to specifically retrieve bodies from the world using query searches.
