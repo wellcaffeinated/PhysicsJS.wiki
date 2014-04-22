@@ -5,6 +5,8 @@ Introductory documentation can be found on the [PhysicsJS website](http://wellca
 * [Tutorials](http://wellcaffeinated.net/PhysicsJS/tutorials) are listed on the PhysicsJS website.
 * [Demos](http://wellcaffeinated.net/PhysicsJS)
 
+Check out [What's New in Version v0.6.0](What's-New)
+
 ## Topics
 
 * [Fundamentals](wiki/Fundamentals)
