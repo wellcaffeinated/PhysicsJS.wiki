@@ -1,8 +1,8 @@
-Any object creation inside a world's "step" phase is costly -- especially if it's inside additional loops. Vectors especially, are most likely to end up in critical calculations but creating temporary vectors every iteration causes significant slow-downs for the engine. To solve this, when temporary `vector`s, `aabb`s, or `transforms` are needed, they can be requested from the `scratchpad` service and then released to be recycled in later calculations.
+Any object creation inside a world's "step" phase is costly -- especially if it's inside additional loops. Vectors, especially, are most likely to end up in critical calculations but creating temporary vectors every iteration causes significant slow-downs for the engine. To solve this, when temporary `vector`s, or `transforms` are needed, they can be requested from the `scratchpad` service and then released to be recycled in later calculations.
 
 **NOTE: Remember to always call `.done()` when the computation is complete, otherwise the scratchpad will throw an error**.
 
-To create a scratchpad instance, simply call `Physics.scratchpad()`. This scratchpad instance can be used to obtain recycled `vector`s, `aabb`s, or `transforms`. They will likely be non-zero, and will need to be set to the appropriate values.
+To create a scratchpad instance, simply call `Physics.scratchpad()`. This scratchpad instance can be used to obtain recycled `vector`s, or `transforms`. They will likely be non-zero, and will need to be set to the appropriate values.
 
 Typically the usage will look something like this:
 
@@ -13,9 +13,26 @@ function myAlgorithm( args ){
         ;
     // do some computation with tempV...
 
-    // important final step: release the scratchpad for reuse
-    scratch.done();
+    // important final step: release the scratchpad for reuse and return result
+    // passing result to `.done` is just a semantic trick
+    return scratch.done( result );
 }
+```
+
+It is also possible to wrap a function using `Physics.scratchpad()` to create a function that will be passed a scratchpad instance as its first parameter, and automatically call `.done()` for you. Do this like so:
+
+```javascript
+var myAlgorithm = Physics.scratchpad(function( scratch, args ){
+    var tempV = scratch.vector().set( 2, 4 );
+
+    // do some computation with tempV...
+
+    // no need to call .done since this function is wrapped
+    return result;
+});
+
+// call it normally
+myAlgorithm( args );
 ```
 
 The source code for the `.getPolygonArea()` method demonstrates an example of the usage of scratchpads.
