@@ -1,5 +1,7 @@
 **Behaviors follow the [Factory Pattern](Fundamentals#the-factory-pattern).** Please read about the factory pattern to learn about **creation**, **declaration**, and **extending** behaviors.
 
+See also: [API Reference on Behaviors](http://wellcaffeinated.net/PhysicsJS/docs/#Physics-behavior)
+
 Behaviors (or Behaviours) are the "how" of a physics simulation. They are rules applied
 to the world that act on bodies during every timestep to simulate specific physical laws.
 A world without any behaviors will act as an infinite, frictionless vacuum.
@@ -29,6 +31,27 @@ system so other behaviors can take appropriate actions. One example of this is
 for collision detection, collision response, and even so-called "sweep and prune"
 optimization algorithms.
 
+# Applying behaviors to a sub-set of bodies
+
+By default, behaviors will apply to every body added to the world.
+
+Most behaviors have a [`.applyTo()`](http://wellcaffeinated.net/PhysicsJS/docs/#Behavior-prototype-applyTo) method that can be used to control which bodies the behavior is applied to. The method accepts an array of bodies.
+
+Example:
+
+```javascript
+var boxes = [];
+// add bodies to the boxes array...
+
+// only apply gravity to the bodies in the boxes array
+var accel = Physics.behavior('constant-acceleration')
+    .applyTo( boxes );
+
+world.add( accel );
+```
+
+>Hint: [Queries](Queries) can help collect sub-sets of bodies easily!
+
 # Creating a custom Behavior
 
 The most basic form of a behavior simply involves creating a `.behave()` method. If a behavior includes a `.behave()` method, it will automatically get subscribed to the world's `integrate:positions` event. The `integrate:positions` event is the last stage of integration, and a good time to apply accelerations to bodies. 
@@ -44,7 +67,7 @@ The `.behave()` method will be passed an event object which includes: `.bodies` 
 // Apply an acceleration to each body in the world
 behave: function( data ){
 
-    var bodies = data.bodies;
+    var bodies = this.getTargets();
 
     for ( var i = 0, l = bodies.length; i < l; ++i ){
         
