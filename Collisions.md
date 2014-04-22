@@ -1,4 +1,8 @@
-> More to come soon...
+Collision detection is a combination of three behaviors: `sweep-prune`, `body-collision-detection`, and `body-impulse-response`.
+
+* `sweep-prune` is a broadphase helper to speed up collision detection process
+* `body-collision-detection` is a narrowphase helper to accurately detect collisions and collision information. It can be used on its own if desired... but that would be a strange use-case.
+* `body-impulse-response` is a behavior that responds to events emitted by `body-collision-detection` and applies impulses to give bodies a collision effect.
 
 ## Collision Monitoring Strategies
 
@@ -6,7 +10,7 @@
 ```javascript
 // If you want to subscribe to collision pairs
 // emit an event for each collision pair
-world.subscribe('collisions:detected', function( data ){
+world.on('collisions:detected', function( data ){
     var c;
     for (var i = 0, l = data.collisions.length; i < l; i++){
         c = data.collisions[ i ];
@@ -19,7 +23,7 @@ world.subscribe('collisions:detected', function( data ){
 });
  
 // subscribe to collision pair
-world.subscribe('collision-pair', function( data ){
+world.on('collision-pair', function( data ){
     // data.bodyA; data.bodyB...
 });
 ```
@@ -28,7 +32,7 @@ world.subscribe('collision-pair', function( data ){
 
 ```javascript
 // If extending a body and you want to handle its collision
-world.subscribe('collisions:detected', function( data ){
+world.on('collisions:detected', function( data ){
     var c;
     for (var i = 0, l = data.collisions.length; i < l; i++){
         c = data.collisions[ i ];
@@ -50,4 +54,25 @@ Physics.body.mixin('collide', function( other ){
 });
  
 // bodies have an (overridable) collide function
+```
+
+### Strategy 3 - using a Query to find a specific collision
+
+```javascript
+// query to find a collision between a body with label "bullet" and a body with label "box"
+var query = Physics.query({
+    $or: [
+        { bodyA: { label: 'bullet' }, bodyB: { label: 'box' } }
+        ,{ bodyB: { label: 'bullet' }, bodyA: { label: 'box' } }
+    ]
+});
+
+// monitor collisions
+world.on('collisions:detected', function( data, e ){
+    // find the first collision that matches the query
+    var found = Physics.util.find( data.collisions, query );
+    if ( found ){
+        // handle the collision
+    }
+});
 ```
