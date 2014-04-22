@@ -43,7 +43,9 @@ Should render the body in some way. This will involve reading the body position 
 
 ```javascript
 drawBody: function( body ){
-     // "t" is the "leftover" time between timesteps. You can either ignore it, or use it to interpolate the position by multiplying it by the velocity and adding it to the position
+    // "t" is the "leftover" time between timesteps. You can either ignore it, 
+    // or use it to interpolate the position by multiplying it by the velocity 
+    // and adding it to the position. This ensures smooth motion during "bullet-time"
     var t = this._interpolateTime;
     var view = body.view;
     var x = body.state.pos.get(0) + t * body.state.vel.get(0);
