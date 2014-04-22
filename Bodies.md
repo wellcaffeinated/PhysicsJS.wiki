@@ -6,6 +6,8 @@ Bodies, like `point`, `circle`, or `convex-polygon`, are available as extensions
 
 Creating a body is done using the `Physics.body()` [factory function](Fundamentals#the-factory-pattern).
 
+See also: [API Reference for Bodies](http://wellcaffeinated.net/PhysicsJS/docs/#Physics-body)
+
 # Geometry
 
 Bodies themselves don't oversee calculations about the shape. Instead all bodies have a `geometry` that represents a shape in local coordinates. This way, different body types may easily share geometries. The geometry for a body can be accessed via the `.geometry` variable.
