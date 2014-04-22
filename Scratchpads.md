@@ -69,3 +69,20 @@ Physics.geometry.getPolygonArea = function getPolygonArea( hull ){
     return ret / 2;
 };
 ```
+
+## Register your own scratch object
+
+If you create an object you would like to reuse with scratchpads, you can register it with the scratchpad service. Example:
+
+```javascript
+var myObject = function(){
+   this.foo = 'bar';
+};
+
+Physics.scratchpad.register('myObject', myObject);
+
+// use it!
+var scratch = Physics.scratchpad();
+var instance = scratch.myObject();
+scratch.done();
+```
