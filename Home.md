@@ -13,6 +13,7 @@ Check out [What's New in Version v0.6.0](What's-New)
 * [Scratchpads](wiki/Scratchpads) - they speed up computations
 * [Bodies](wiki/Bodies)
 * [PubSub](wiki/PubSub)
+* [Queries](wiki/Queries)
 * [Behaviors](wiki/Behaviors)
 * [Collisions](wiki/Collisions)
 * [Integrators](wiki/Integrators)
