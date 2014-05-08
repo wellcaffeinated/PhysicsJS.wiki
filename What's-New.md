@@ -1,7 +1,6 @@
-
 # Version v0.6.0
 
-Features:
+Features: 
 
 * renderer interpolation for positions between timesteps.
 * canvas renderer can have multiple layers (canvases)
