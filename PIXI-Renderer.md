@@ -28,7 +28,7 @@ var renderer = Physics.renderer('pixi', {
 world.add( renderer );
 
 // render on each step
-world.subscribe('step', function(){
+world.on('step', function(){
     world.render();
 });
 ```
