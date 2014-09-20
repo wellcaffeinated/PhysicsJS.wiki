@@ -2,7 +2,7 @@ PhysicsJS uses the [concept of Publishing and Subscribing](http://en.wikipedia.o
 
 See also: [API Reference on PubSub](http://wellcaffeinated.net/PhysicsJS/docs/#Physics-util-pubsub)
 
-**NOTE: there were major changes to the pubsub system in v0.6.0 (beta)**. See [v0.6.x](#v05x-pubsub) for the old documentation.
+**NOTE: there were major changes to the pubsub system in v0.6.0 (beta)**. See [v0.5.x](#v05x-pubsub) for the old documentation.
 
 ## v0.6.x pubsub
 
