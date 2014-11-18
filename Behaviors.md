@@ -102,11 +102,11 @@ disconnect: function( world ){
 
     if ( this.options.checkAll ){
 
-        world.off( 'integrate:velocities', this.checkAll );
+        world.off( 'integrate:velocities', this.checkAll, this );
 
     } else {
 
-        world.off( 'collisions:candidates', this.check );
+        world.off( 'collisions:candidates', this.check, this );
     }
 }
 // ...
