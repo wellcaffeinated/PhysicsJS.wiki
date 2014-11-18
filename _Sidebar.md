@@ -1,5 +1,5 @@
 * [Fundamentals](wiki/Fundamentals)
-* [Scratchpads](wiki/Scratchpads) - they speed up computations
+* [Scratchpads](wiki/Scratchpads)
 * [Bodies](wiki/Bodies)
 * [PubSub](wiki/PubSub)
 * [Queries](wiki/Queries)
