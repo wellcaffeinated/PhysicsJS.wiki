@@ -51,6 +51,13 @@ this.state = {
 
 The `.state.old` object holds the state variables from the previous integration step.
 
+When updating the state of a body that is sleeping, if one is to see the effect of the update in the next step, and all steps thereafter, invoke the body's sleep function, passing it `false`: `.sleep(false)`. For example, when doing something like:
+
+```javascript
+ball.state.vel.set(1, -1); // make the ball travel 45º to the right and up
+ball.sleep(false); //awake the ball
+```
+
 # Recalculating
 
 Modification of some body properties might cause a need for the body to recalculate its data. This will depend on the body. Generally this is necessary for any modifications to the **geometry or mass** after creation.
