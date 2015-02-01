@@ -58,6 +58,8 @@ ball.state.vel.set(1, -1); // make the ball travel 45º to the right and up
 ball.sleep(false); //awake the ball
 ```
 
+Alternatively, if you prefer to not have the world's bodies go to sleep, set the world's `sleepDisabled: false`, as per [`new Physics.world()`](http://wellcaffeinated.net/PhysicsJS/docs/#Physics-world-new).
+
 # Recalculating
 
 Modification of some body properties might cause a need for the body to recalculate its data. This will depend on the body. Generally this is necessary for any modifications to the **geometry or mass** after creation.
