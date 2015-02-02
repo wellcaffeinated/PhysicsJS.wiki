@@ -58,7 +58,7 @@ ball.state.vel.set(1, -1); // make the ball travel 45º to the right and up
 ball.sleep(false); //awake the ball
 ```
 
-Alternatively, if you prefer to not have the world's bodies go to sleep, set the world's `sleepDisabled: false`, as per [`new Physics.world()`](http://wellcaffeinated.net/PhysicsJS/docs/#Physics-world-new).
+Alternatively, if you prefer to not have the world's bodies go to sleep, set the world's `sleepDisabled: true`, as per [`new Physics.world()`](http://wellcaffeinated.net/PhysicsJS/docs/#Physics-world-new).
 
 # Recalculating
 
