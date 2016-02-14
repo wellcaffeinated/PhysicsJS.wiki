@@ -61,7 +61,7 @@ ps.on( 'my-event', function( data, e ){
 });
 
 // if you only want to listen once...
-ps.on( 'my-event', function( data, e ){
+ps.one( 'my-event', function( data, e ){
     // only triggered once...
 });
 
